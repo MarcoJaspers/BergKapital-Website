@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="de" class="theme-marke">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Altersvorsorgedepot 2027: Förderung und Zulagenrechner | BergKapital</title>
+  <meta name="description" content="Altersvorsorgedepot ab 2027 verständlich erklärt: Zulagen berechnen, Produkttypen vergleichen und wissen, was mit bestehenden Riester-Verträgen möglich ist.">
+  <link rel="canonical" href="https://bergkapital.de/altersvorsorgedepot.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BergKapital">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:url" content="https://bergkapital.de/altersvorsorgedepot.html">
+  <meta property="og:title" content="Altersvorsorgedepot 2027: Förderung und Zulagenrechner | BergKapital">
+  <meta property="og:description" content="Altersvorsorgedepot ab 2027 verständlich erklärt: Zulagen berechnen, Produkttypen vergleichen und wissen, was mit bestehenden Riester-Verträgen möglich ist.">
+  <meta property="og:image" content="https://bergkapital.de/assets/brand/og-bergkapital.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="BergKapital – Finanzberatung und Versicherungsmakler in Wuppertal">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png">
+  <meta name="theme-color" content="#2A2E33">
+  <link rel="stylesheet" href="/css/style.css?v=20261109g">
+  <style>
+    /* Nur für diese Seite: Eckdaten, Zulagenrechner, Produktkarten, Vergleichstabelle */
+    .avd-facts{border-top:1px solid rgb(var(--c-deep));display:grid;gap:1.75rem 2rem;grid-template-columns:1fr 1fr;padding-top:1.75rem}
+    .avd-facts div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+    .avd-facts dd{font-variant-numeric:lining-nums;font-family:"Cormorant Garamond",Georgia,serif;font-size:2rem;line-height:1.1}
+    .avd-facts dt{color:rgb(var(--c-muted));font-size:14px;line-height:1.45;margin-top:.5rem}
+    .avd-calc>.avd-inputs{background:#fff;border:1px solid rgb(var(--c-line));border-radius:4px 4px 0 0;display:grid;gap:2rem;padding:1.5rem}
+    .avd-value{font-variant-numeric:lining-nums;font-family:"Cormorant Garamond",Georgia,serif;font-size:2.5rem;line-height:1.1;margin-top:.25rem}
+    .avd-range{accent-color:rgb(var(--c-cta));cursor:pointer;display:block;height:28px;margin-top:.75rem;width:100%}
+    .avd-scale{color:rgb(var(--c-muted));display:flex;font-size:13px;justify-content:space-between}
+    .avd-check{align-items:flex-start;cursor:pointer;display:flex;font-size:15px;gap:.75rem;line-height:1.45;margin-top:1.25rem}
+    .avd-check input{accent-color:rgb(var(--c-cta));flex-shrink:0;height:18px;margin-top:2px;width:18px}
+    .avd-result{background:rgb(var(--c-deep));border-radius:0 0 4px 4px;color:#fff;padding:1.5rem}
+    .avd-result dl>div{align-items:baseline;border-bottom:1px solid rgb(255 255 255/.15);display:flex;gap:1rem;justify-content:space-between;padding:.75rem 0}
+    .avd-result dl>div[hidden]{display:none}
+    .avd-result dt{color:rgb(255 255 255/.8);font-size:15px}
+    .avd-result dd{font-variant-numeric:tabular-nums;white-space:nowrap}
+    .avd-result .avd-sum{border-bottom:0;padding-top:1.25rem}
+    .avd-result .avd-sum dt{color:#fff}
+    .avd-result .avd-sum dd{font-variant-numeric:lining-nums;color:rgb(var(--c-glow));font-family:"Cormorant Garamond",Georgia,serif;font-size:2.25rem;line-height:1}
+    .avd-hint{color:rgb(255 255 255/.8);font-size:14px;margin-top:.5rem}
+    .avd-cards{display:grid;gap:3rem}
+    .avd-cards article{border-top:1px solid rgb(var(--c-deep));padding-top:1.5rem}
+    .avd-cards h3{font-size:1.625rem;line-height:1.2}
+    .avd-cards article>p{color:rgb(var(--c-muted));margin-top:.75rem}
+    .avd-cards dl{font-size:15px;margin-top:1.25rem}
+    .avd-cards dl div{border-top:1px solid rgb(var(--c-line));padding:.75rem 0}
+    .avd-cards dt{font-weight:500}
+    .avd-cards dd{color:rgb(var(--c-muted))}
+    .avd-table{border-collapse:collapse;text-align:left;width:100%}
+    .avd-table thead{height:1px;overflow:hidden;position:absolute;width:1px;clip:rect(0 0 0 0)}
+    .avd-table tr{border-top:1px solid rgb(var(--c-line));display:block;padding:1.25rem 0}
+    .avd-table th[scope=row]{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:1.375rem;font-weight:500}
+    .avd-table td{display:grid;gap:1rem;grid-template-columns:72px 1fr;margin-top:.5rem}
+    .avd-table td::before{color:rgb(var(--c-muted));content:attr(data-l);font-size:14px}
+    .avd-table td:first-of-type{color:rgb(var(--c-muted))}
+    .avd-note{border-left:1px solid rgb(var(--c-cta));margin-top:2.5rem;padding-left:1.5rem}
+    .avd-list{display:grid;gap:1.25rem}
+    .avd-list li{border-top:1px solid rgb(var(--c-line));color:rgb(var(--c-muted));padding-top:1.25rem}
+    .avd-list b{color:rgb(var(--c-ink));font-weight:500}
+    @media (min-width:768px){
+      .avd-facts{grid-template-columns:repeat(4,1fr)}
+      .avd-calc>.avd-inputs{grid-template-columns:1fr 1fr;padding:2rem}
+      .avd-result{padding:1.5rem 2rem 2rem}
+      .avd-table thead{clip:auto;height:auto;position:static;width:auto}
+      .avd-table tr{display:table-row}
+      .avd-table th,.avd-table td{display:table-cell!important;padding:1.125rem 1.5rem 1.125rem 0;vertical-align:top}
+      .avd-table thead th{font-size:14px;font-weight:500}
+      .avd-table th[scope=row]{width:24%}
+      .avd-table td{width:38%}
+      .avd-table td::before{content:none}
+    }
+    @media (min-width:1024px){.avd-cards{gap:2.5rem;grid-template-columns:repeat(3,1fr)}}
+  </style>
+</head>
+<body>
+  <header class="border-b border-line bg-white">
+    <div class="container-x flex items-center justify-between gap-6 py-5">
+      <a href="/" class="block" aria-label="BergKapital – zur Startseite">
+        <span class="wordmark block text-[1.25rem]"><b>Berg</b><span>Kapital</span></span>
+        <span class="wordmark-sub">Finanzberatung&nbsp;&nbsp;|&nbsp;&nbsp;Versicherungsmakler</span>
+      </a>
+      <a href="/" class="link-line whitespace-nowrap text-[12px]"><span class="hidden sm:inline">Zur&nbsp;</span>Startseite</a>
+    </div>
+  </header>
+  <main>
+    <section class="section pb-12 md:pb-16" aria-labelledby="avd-title">
+      <div class="container-x">
+        <p class="label">Ab 1. Januar 2027</p>
+        <h1 id="avd-title" class="mt-5 max-w-[860px] text-[2.75rem] md:text-[3.5rem]">Das Alters&shy;vorsorge&shy;depot</h1>
+        <p class="lead mt-6 max-w-[640px]">Die Riester-Rente bekommt einen Nachfolger: Sie sparen in Fonds oder ETFs, der Staat gibt Zulagen dazu. Hier erfahren Sie, wie die Förderung funktioniert, welche Produkte es gibt und worauf Sie achten sollten.</p>
+        <div class="mt-10 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
+          <a href="/#termin" class="btn-primary">Erstgespräch buchen</a>
+          <a href="#rechner" class="btn-outline">Zulagen berechnen</a>
+        </div>
+        <dl class="avd-facts mt-14">
+          <div><dt>Grundzulage im Jahr</dt><dd>bis 540 €</dd></div>
+          <div><dt>Kinderzulage je Kind und Jahr</dt><dd>bis 300 €</dd></div>
+          <div><dt>Einmaliger Bonus für unter 25-Jährige</dt><dd>200 €</dd></div>
+          <div><dt>Mindestbeitrag im Jahr</dt><dd>120 €</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="rechner" class="border-t border-line bg-paper py-14 md:py-20" aria-labelledby="rechner-title">
+      <div class="container-x grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+          <p class="label">Zulagenrechner</p>
+          <h2 id="rechner-title" class="mt-4 text-[2rem] leading-tight">Was gibt der Staat dazu?</h2>
+          <p class="mt-4 text-muted">Für die ersten 360 € im Jahr erhalten Sie 50 Cent je Euro, für weitere Beiträge bis 1.800 € noch 25 Cent je Euro. Für jedes Kind kommt je eingezahltem Euro ein weiterer Euro dazu, höchstens 300 €.</p>
+        </div>
+        <form class="avd-calc lg:col-span-8" data-avd-calc>
+          <div class="avd-inputs">
+            <div>
+              <label class="field-label" for="avd-beitrag">Ihr Beitrag im Monat</label>
+              <p class="avd-value"><output for="avd-beitrag" data-avd="monat">100 €</output></p>
+              <input id="avd-beitrag" class="avd-range" type="range" min="10" max="200" step="5" value="100">
+              <p class="avd-scale" aria-hidden="true"><span>10 €</span><span>200 €</span></p>
+            </div>
+            <div>
+              <label class="field-label" for="avd-kinder">Kinder mit Kindergeld</label>
+              <select id="avd-kinder" class="field">
+                <option value="0">Keine</option>
+                <option value="1" selected>1 Kind</option>
+                <option value="2">2 Kinder</option>
+                <option value="3">3 Kinder</option>
+                <option value="4">4 Kinder</option>
+              </select>
+              <p class="mt-2 text-[13px] text-muted">Die Kinderzulage erhält nur ein Elternteil.</p>
+              <label class="avd-check"><input id="avd-jung" type="checkbox"><span>Ich bin zu Beginn des Jahres noch keine 25 Jahre alt</span></label>
+            </div>
+          </div>
+          <div class="avd-result" aria-live="polite">
+            <dl>
+              <div><dt>Ihr Beitrag im Jahr</dt><dd data-avd="eigen">1.200 €</dd></div>
+              <div><dt>Grundzulage</dt><dd data-avd="grund">+ 390 €</dd></div>
+              <div><dt>Kinderzulage</dt><dd data-avd="kind">+ 300 €</dd></div>
+              <div data-avd-bonus hidden><dt>Einmaliger Bonus im ersten Jahr</dt><dd>+ 200 €</dd></div>
+              <div class="avd-sum"><dt>Fließt im Jahr in Ihren Vertrag</dt><dd data-avd="summe">1.890 €</dd></div>
+            </dl>
+            <p class="avd-hint" data-avd="hinweis">Die volle Grundzulage gibt es ab 150 € im Monat.</p>
+          </div>
+          <p class="mt-5 text-[13px] text-muted">Der Rechner zeigt nur die Zulagen, wenn Sie förderberechtigt sind. Steuervorteile, Kosten und Wertentwicklung sind nicht enthalten. Ihre Eingaben werden nicht übertragen.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="border-t border-line py-14 md:py-20" aria-labelledby="produkte-title">
+      <div class="container-x">
+        <p class="label">Drei Produkttypen</p>
+        <h2 id="produkte-title" class="mt-4 text-[2rem] leading-tight">Welche Variante passt zu wem?</h2>
+        <p class="mt-4 max-w-[640px] text-muted">Die Förderung ist bei allen drei Varianten gleich. Sie unterscheiden sich darin, wie viel Sie selbst entscheiden, was die Verträge kosten dürfen und ob es eine Garantie gibt.</p>
+        <div class="avd-cards mt-10">
+          <article>
+            <h3>Standarddepot</h3>
+            <p>Der Anbieter gibt zwei Fonds vor, einen vorsichtigen und einen chancenreicheren. Vor Rentenbeginn wird automatisch in den vorsichtigeren umgeschichtet, wenn Sie nichts anderes festlegen.</p>
+            <dl>
+              <div><dt>Garantie</dt><dd>keine</dd></div>
+              <div><dt>Kosten</dt><dd>Effektivkosten höchstens 1,0 % im Jahr</dd></div>
+              <div><dt>Geeignet für</dt><dd>alle, die es einfach mögen. Der Abschluss ist auch ohne Beratung möglich.</dd></div>
+            </dl>
+          </article>
+          <article>
+            <h3>Freies Alters&shy;vorsorge&shy;depot</h3>
+            <p>Sie wählen aus den zugelassenen Anlagen, zum Beispiel aus ETFs, Aktien-, Renten- und Mischfonds bis Risikoklasse 5. Einzelaktien und Kryptowerte sind nicht erlaubt.</p>
+            <dl>
+              <div><dt>Garantie</dt><dd>keine</dd></div>
+              <div><dt>Kosten</dt><dd>keine gesetzliche Obergrenze</dd></div>
+              <div><dt>Geeignet für</dt><dd>alle, die ihre Anlage mitgestalten und auf eigene Ziele abstimmen möchten.</dd></div>
+            </dl>
+          </article>
+          <article>
+            <h3>Garantie&shy;produkt</h3>
+            <p>Der Anbieter sagt zu, dass zu Rentenbeginn mindestens 80 oder 100 Prozent der eingezahlten Beträge bereitstehen. Dafür legt er vorsichtiger an, und die Renditechancen sind geringer.</p>
+            <dl>
+              <div><dt>Garantie</dt><dd>80 oder 100 %</dd></div>
+              <div><dt>Kosten</dt><dd>keine gesetzliche Obergrenze</dd></div>
+              <div><dt>Geeignet für</dt><dd>alle, denen Sicherheit wichtiger ist als höhere Renditechancen.</dd></div>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="border-t border-line bg-paper py-14 md:py-20" aria-labelledby="vergleich-title">
+      <div class="container-x">
+        <p class="label">Alt und neu</p>
+        <h2 id="vergleich-title" class="mt-4 text-[2rem] leading-tight">Was sich gegenüber Riester ändert</h2>
+        <table class="avd-table mt-10">
+          <thead><tr><th scope="col">Thema</th><th scope="col">Riester-Förderung</th><th scope="col">Neue Förderung ab 2027</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Grundzulage</th><td data-l="Riester">175 € im Jahr</td><td data-l="Ab 2027">bis zu 540 € im Jahr, je nach Beitrag</td></tr>
+            <tr><th scope="row">Kinderzulage</th><td data-l="Riester">185 € oder 300 €, je nach Geburtsjahr</td><td data-l="Ab 2027">bis zu 300 € für jedes Kind</td></tr>
+            <tr><th scope="row">Eigener Beitrag</th><td data-l="Riester">volle Zulage nur mit einkommens&shy;abhängigem Mindestbeitrag</td><td data-l="Ab 2027">ab 120 € im Jahr, unabhängig vom Einkommen</td></tr>
+            <tr><th scope="row">Geldanlage</th><td data-l="Riester">Beitragsgarantie vorgeschrieben</td><td data-l="Ab 2027">mit oder ohne Garantie</td></tr>
+            <tr><th scope="row">Selbst&shy;ständige</th><td data-l="Riester">meist nicht direkt gefördert</td><td data-l="Ab 2027">grundsätzlich gefördert, wenn eine Steuererklärung abgegeben wurde</td></tr>
+            <tr><th scope="row">Auszahlung</th><td data-l="Riester">in der Regel lebenslange Rente</td><td data-l="Ab 2027">lebenslange Rente oder Auszahlplan mindestens bis 85</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="border-t border-line py-14 md:py-20" aria-labelledby="riester-title">
+      <div class="container-x grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+          <p class="label">Bestehende Verträge</p>
+          <h2 id="riester-title" class="mt-4 text-[2rem] leading-tight">Sie haben schon einen Riester-Vertrag?</h2>
+          <p class="mt-4 text-muted">Sie müssen nichts überstürzen. Bestehende Verträge laufen weiter, und Sie haben drei Möglichkeiten.</p>
+        </div>
+        <div class="lg:col-span-8">
+          <dl class="grid gap-10">
+            <div class="grid gap-2 sm:grid-cols-[180px_1fr] sm:gap-8">
+              <dt class="font-serif text-[1.375rem] leading-snug">Weiterführen</dt>
+              <dd class="text-muted">Vertrag und bisherige Förderung bleiben, wie sie sind. Das kann sich vor allem bei guten alten Garantien lohnen.</dd>
+            </div>
+            <div class="grid gap-2 sm:grid-cols-[180px_1fr] sm:gap-8">
+              <dt class="font-serif text-[1.375rem] leading-snug">Nur die Förderung wechseln</dt>
+              <dd class="text-muted">Sie behalten den Vertrag und nutzen die neuen Zulagen. Dafür genügt eine Erklärung an den Anbieter. Zurück in die alte Förderung geht es danach nicht mehr.</dd>
+            </div>
+            <div class="grid gap-2 sm:grid-cols-[180px_1fr] sm:gap-8">
+              <dt class="font-serif text-[1.375rem] leading-snug">Guthaben übertragen</dt>
+              <dd class="text-muted">Das Guthaben zieht in einen neuen Vertrag um. Die bisherige Förderung müssen Sie nicht zurückzahlen, es können aber Wechsel- und Abschlusskosten anfallen.</dd>
+            </div>
+          </dl>
+          <p class="avd-note">Bitte kündigen Sie einen Riester-Vertrag nicht selbst. Sonst kann die Förderung verloren gehen. Die Übertragung veranlasst der neue Anbieter.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="border-t border-line bg-paper py-14 md:py-20" aria-labelledby="achten-title">
+      <div class="container-x grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+          <p class="label">Ehrlich betrachtet</p>
+          <h2 id="achten-title" class="mt-4 text-[2rem] leading-tight">Worauf Sie achten sollten</h2>
+        </div>
+        <ul class="avd-list lg:col-span-8">
+          <li><b>Das Geld ist gebunden.</b> Die Auszahlung beginnt grundsätzlich zwischen 65 und 70 Jahren. Wer vorher über das Geld verfügt, muss die Förderung in der Regel zurückzahlen. Eine Ausnahme gilt für die selbst genutzte Immobilie.</li>
+          <li><b>Kurse schwanken.</b> Ohne Garantie sind Verluste möglich, auch zu Rentenbeginn.</li>
+          <li><b>Im Alter fallen Steuern an.</b> Erträge bleiben beim Ansparen steuerfrei. Auszahlungen aus geförderten Beiträgen versteuern Sie später voll mit Ihrem persönlichen Steuersatz.</li>
+          <li><b>Kosten zählen.</b> Der Kostendeckel gilt nur für das Standarddepot und nur in der Ansparphase. Ein Vergleich lohnt sich, auch mit Lösungen ohne Förderung.</li>
+          <li><b>Es eilt nicht.</b> Die volle Förderung für 2027 erhalten Sie auch, wenn Sie erst im Laufe des Jahres abschließen und den Beitrag bis Jahresende einzahlen.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="border-t border-line py-14 md:py-20" aria-labelledby="avd-faq-title">
+      <div class="container-x grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+          <p class="label">Häufige Fragen</p>
+          <h2 id="avd-faq-title" class="mt-4 text-[2rem] leading-tight">Gut zu wissen</h2>
+        </div>
+        <div class="border-t border-line lg:col-span-8">
+          <details class="faq border-b border-line">
+            <summary>Wer wird gefördert?<span class="plus" aria-hidden="true"></span></summary>
+            <p class="pb-7 pr-10 text-muted">Vor allem Pflichtversicherte in der gesetzlichen Rentenversicherung sowie Beamtinnen und Beamte. Neu dazu kommen Selbstständige mit Einkünften aus Gewerbebetrieb oder freiberuflicher Tätigkeit, die eine Steuererklärung abgegeben haben, und Pflichtmitglieder berufsständischer Versorgungswerke. Beamte und Mitglieder eines Versorgungswerks müssen in die Datenübermittlung einwilligen.</p>
+          </details>
+          <details class="faq border-b border-line">
+            <summary>Was gilt für Ehepaare?<span class="plus" aria-hidden="true"></span></summary>
+            <p class="pb-7 pr-10 text-muted">Jede Person braucht einen eigenen Vertrag. Ist nur eine Person selbst förderberechtigt, kann die andere eine Grundzulage von höchstens 175 € im Jahr erhalten, wenn sie mindestens 120 € im Jahr in den eigenen Vertrag einzahlt.</p>
+          </details>
+          <details class="faq border-b border-line">
+            <summary>Wie viel kann ich einzahlen?<span class="plus" aria-hidden="true"></span></summary>
+            <p class="pb-7 pr-10 text-muted">Höchstens 6.840 € im Jahr. Gefördert werden davon bis zu 1.800 €. Beiträge können Sie auf höchstens zwei Verträge verteilen; Verträge, die vor 2027 geschlossen wurden, zählen dabei nicht mit.</p>
+          </details>
+          <details class="faq border-b border-line">
+            <summary>Gibt es zusätzlich einen Steuervorteil?<span class="plus" aria-hidden="true"></span></summary>
+            <p class="pb-7 pr-10 text-muted">Das ist möglich. Beiträge bis 1.800 € zuzüglich der Zulagen können Sie als Sonderausgaben geltend machen. Das Finanzamt prüft, ob sich daraus ein Vorteil ergibt, der über die Zulagen hinausgeht. Wie hoch er bei Ihnen ausfällt, klärt Ihre Steuerberatung.</p>
+          </details>
+          <details class="faq border-b border-line">
+            <summary>Wie wird das Geld ausgezahlt?<span class="plus" aria-hidden="true"></span></summary>
+            <p class="pb-7 pr-10 text-muted">Als lebenslange Rente oder über einen Auszahlplan, der mindestens bis zum 85. Geburtstag läuft. Danach endet der Auszahlplan. Zu Beginn können Sie bis zu 30 Prozent des Kapitals auf einmal entnehmen.</p>
+          </details>
+          <details class="faq border-b border-line">
+            <summary>Kann ich den Anbieter später wechseln?<span class="plus" aria-hidden="true"></span></summary>
+            <p class="pb-7 pr-10 text-muted">Ja. In den ersten fünf Jahren darf der bisherige Anbieter bis zu 150 € verlangen, danach ist der Wechsel auf seiner Seite kostenfrei. Auch der neue Anbieter darf einmalig bis zu 150 € berechnen.</p>
+          </details>
+          <details class="faq border-b border-line">
+            <summary>Was passiert im Todesfall?<span class="plus" aria-hidden="true"></span></summary>
+            <p class="pb-7 pr-10 text-muted">Vorhandenes Kapital ist grundsätzlich vererbbar, die Förderung muss dann aber zurückgezahlt werden. Ehepartner können das Kapital ohne Abzüge auf einen eigenen Altersvorsorgevertrag übertragen. Eine lebenslange Rente endet mit dem Tod, sofern keine Rentengarantiezeit vereinbart ist.</p>
+          </details>
+          <details class="faq border-b border-line">
+            <summary>Gibt es auch ein staatliches Standarddepot?<span class="plus" aria-hidden="true"></span></summary>
+            <p class="pb-7 pr-10 text-muted">Das Gesetz sieht diese Möglichkeit vor. Zum Start im Januar 2027 ist das staatliche Angebot aber noch nicht verfügbar. Private Anbieter dürfen ab dem 1. Januar 2027 starten.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="border-t border-line bg-paper py-14 md:py-20" aria-labelledby="avd-kontakt-title">
+      <div class="container-x">
+        <div class="max-w-[640px]">
+          <h2 id="avd-kontakt-title" class="text-[2rem] leading-tight">Passt das Altersvorsorgedepot zu Ihnen?</h2>
+          <p class="mt-4 text-muted">Das klären wir gemeinsam: welche Förderung Ihnen zusteht, welche Variante zu Ihren Zielen passt und was mit einem bestehenden Riester-Vertrag sinnvoll ist. Haben Sie einen, halten Sie am besten die letzte Standmitteilung bereit.</p>
+        </div>
+        <div class="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
+          <a href="/#termin" class="btn-primary">Erstgespräch buchen</a>
+          <a href="https://wa.me/491604921092?text=Hallo%20Herr%20Jaspers%2C%20ich%20interessiere%20mich%20f%C3%BCr%20das%20Altersvorsorgedepot." target="_blank" rel="noopener" class="btn-outline">WhatsApp schreiben<span class="sr-only"> (öffnet in neuem Tab)</span></a>
+          <a href="mailto:info@bergkapital.de?subject=Altersvorsorgedepot" class="btn-outline">E-Mail schreiben</a>
+        </div>
+        <!-- TODO: Rechts- und Steuerangaben prüfen lassen. Quellenstand: BMF-FAQ vom 25.11.2026 und BaFin, abgerufen am 28.12.2026. Kosten- und Förderregeln bei Änderungen nachziehen. -->
+        <div class="mt-12 max-w-[760px] space-y-3 border-t border-line pt-8 text-[13px] text-muted">
+          <p>Allgemeine Informationen, Stand Dezember 2026. Sie ersetzen keine Anlage-, Steuer- oder Rechtsberatung im Einzelfall. Kapitalanlagen sind mit Risiken verbunden, bis hin zum Verlust des eingesetzten Kapitals.</p>
+          <p>Quellen: <a href="https://www.bundesfinanzministerium.de/Content/DE/FAQ/reform-der-privaten-altersvorsorge.html" target="_blank" rel="noopener" class="underline underline-offset-4 hover:text-ink">Bundesfinanzministerium<span class="sr-only"> (öffnet in neuem Tab)</span></a>, <a href="https://www.bafin.de/DE/verbraucherinnen-verbraucher/themen-finanzprodukte/altersvorsorge/private_altersvorsorge/altersvorsorge_depot/altersvorsorge_depot_node.html" target="_blank" rel="noopener" class="underline underline-offset-4 hover:text-ink">BaFin<span class="sr-only"> (öffnet in neuem Tab)</span></a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="border-t-2 border-cta bg-white">
+    <div class="container-x flex flex-col gap-4 py-8 text-[13px] text-muted sm:flex-row sm:justify-between">
+      <p>© 2026 BergKapital · Inhaber Marco Jaspers</p>
+      <nav aria-label="Rechtliches"><ul class="flex gap-6">
+        <li><a href="/impressum.html" class="hover:text-ink">Impressum</a></li>
+        <li><a href="/datenschutz.html" class="hover:text-ink">Datenschutz</a></li>
+        <li><a href="/erstinformation.html" class="hover:text-ink">Erstinformation</a></li>
+      </ul></nav>
+    </div>
+  </footer>
+  <script src="/js/zulagenrechner.js?v=20261228c" defer></script>
+</body>
+</html>
