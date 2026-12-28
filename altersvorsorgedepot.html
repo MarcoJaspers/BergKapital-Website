@@ -41,14 +41,6 @@
     .avd-result .avd-sum dt{color:#fff}
     .avd-result .avd-sum dd{font-variant-numeric:lining-nums;color:rgb(var(--c-glow));font-family:"Cormorant Garamond",Georgia,serif;font-size:2.25rem;line-height:1}
     .avd-hint{color:rgb(255 255 255/.8);font-size:14px;margin-top:.5rem}
-    .avd-cards{display:grid;gap:3rem}
-    .avd-cards article{border-top:1px solid rgb(var(--c-deep));padding-top:1.5rem}
-    .avd-cards h3{font-size:1.625rem;line-height:1.2}
-    .avd-cards article>p{color:rgb(var(--c-muted));margin-top:.75rem}
-    .avd-cards dl{font-size:15px;margin-top:1.25rem}
-    .avd-cards dl div{border-top:1px solid rgb(var(--c-line));padding:.75rem 0}
-    .avd-cards dt{font-weight:500}
-    .avd-cards dd{color:rgb(var(--c-muted))}
     .avd-table{border-collapse:collapse;text-align:left;width:100%}
     .avd-table thead{height:1px;overflow:hidden;position:absolute;width:1px;clip:rect(0 0 0 0)}
     .avd-table tr{border-top:1px solid rgb(var(--c-line));display:block;padding:1.25rem 0}
@@ -72,7 +64,30 @@
       .avd-table td{width:38%}
       .avd-table td::before{content:none}
     }
-    @media (min-width:1024px){.avd-cards{gap:2.5rem;grid-template-columns:repeat(3,1fr)}}
+    /* Drei Wege: ab 1024 px liegen alle Zeilen der drei Spalten auf einer Höhe (subgrid) */
+    .avd-ways{display:grid;gap:1.5rem}
+    .avd-ways article{background:#fff;border:1px solid rgb(var(--c-line));border-radius:4px;border-top:2px solid rgb(var(--c-btn));display:flex;flex-direction:column}
+    .avd-ways header{padding:1.75rem 1.5rem 1.25rem}
+    .avd-way-tag{color:rgb(var(--c-cta));font-size:14px;font-weight:500}
+    .avd-ways h3{font-size:1.75rem;line-height:1.2;margin-top:.25rem}
+    .avd-ways dl{padding:0 1.5rem}
+    .avd-ways dl div{border-top:1px solid rgb(var(--c-line));padding:1rem 0}
+    .avd-ways dt{color:rgb(var(--c-muted));font-size:14px}
+    .avd-ways dd{font-size:15px;line-height:1.55;margin-top:.25rem}
+    .avd-way-fit{background:rgb(var(--c-paper));color:rgb(var(--c-muted));font-size:15px;line-height:1.55;margin-top:auto;padding:1.25rem 1.5rem 1.5rem}
+    .avd-way-fit b{color:rgb(var(--c-ink));display:block;font-weight:500}
+    .avd-extra{display:grid;gap:2rem}
+    .avd-extra h3{font-size:1.375rem;line-height:1.3}
+    .avd-extra p{color:rgb(var(--c-muted));margin-top:.5rem}
+    @media (min-width:768px){.avd-extra{gap:2.5rem;grid-template-columns:1fr 1fr}}
+    @media (min-width:1024px){
+      .avd-ways{gap:0 1.5rem;grid-template-columns:repeat(3,1fr);grid-template-rows:auto repeat(4,auto) auto}
+      @supports (grid-template-rows:subgrid){
+        .avd-ways article{display:grid;grid-row:span 6;grid-template-rows:subgrid}
+        .avd-ways dl{display:grid;grid-row:span 4;grid-template-rows:subgrid}
+        .avd-way-fit{margin-top:0}
+      }
+    }
   </style>
 </head>
 <body>
@@ -149,37 +164,59 @@
 
     <section class="border-t border-line py-14 md:py-20" aria-labelledby="produkte-title">
       <div class="container-x">
-        <p class="label">Drei Produkttypen</p>
-        <h2 id="produkte-title" class="mt-4 text-[2rem] leading-tight">Welche Variante passt zu wem?</h2>
-        <p class="mt-4 max-w-[640px] text-muted">Die Förderung ist bei allen drei Varianten gleich. Sie unterscheiden sich darin, wie viel Sie selbst entscheiden, was die Verträge kosten dürfen und ob es eine Garantie gibt.</p>
-        <div class="avd-cards mt-10">
+        <p class="label">Drei Wege</p>
+        <h2 id="produkte-title" class="mt-4 text-[2rem] leading-tight">Welcher Weg passt zu Ihnen?</h2>
+        <p class="mt-4 max-w-[640px] text-muted">Die staatliche Förderung ist überall gleich. Der Unterschied liegt darin, wie viel Sie selbst entscheiden, wie Sie begleitet werden und was der Vertrag kosten darf.</p>
+        <div class="avd-ways mt-10">
           <article>
-            <h3>Standarddepot</h3>
-            <p>Der Anbieter gibt zwei Fonds vor, einen vorsichtigen und einen chancenreicheren. Vor Rentenbeginn wird automatisch in den vorsichtigeren umgeschichtet, wenn Sie nichts anderes festlegen.</p>
+            <header>
+              <p class="avd-way-tag">Schlank und günstig</p>
+              <h3>Standarddepot</h3>
+            </header>
             <dl>
-              <div><dt>Garantie</dt><dd>keine</dd></div>
-              <div><dt>Kosten</dt><dd>Effektivkosten höchstens 1,0 % im Jahr</dd></div>
-              <div><dt>Geeignet für</dt><dd>alle, die es einfach mögen. Der Abschluss ist auch ohne Beratung möglich.</dd></div>
+              <div><dt>Geldanlage</dt><dd>Zwei Fonds, die der Anbieter vorgibt: ein vorsichtiger und ein chancenreicherer</dd></div>
+              <div><dt>Begleitung</dt><dd>Abschluss auch ohne Beratung möglich</dd></div>
+              <div><dt>Vor Rentenbeginn</dt><dd>Automatische Umschichtung in den vorsichtigeren Fonds, auf Wunsch abwählbar</dd></div>
+              <div><dt>Kosten</dt><dd>Effektivkosten höchstens 1,0&nbsp;% im Jahr während der Ansparphase</dd></div>
             </dl>
+            <p class="avd-way-fit"><b>Passt, wenn</b> Sie eine einfache Lösung suchen und wenig selbst entscheiden möchten.</p>
           </article>
           <article>
-            <h3>Freies Alters&shy;vorsorge&shy;depot</h3>
-            <p>Sie wählen aus den zugelassenen Anlagen, zum Beispiel aus ETFs, Aktien-, Renten- und Mischfonds bis Risikoklasse 5. Einzelaktien und Kryptowerte sind nicht erlaubt.</p>
+            <header>
+              <p class="avd-way-tag">Persönlich beraten</p>
+              <h3>Individuelles Depot</h3>
+            </header>
             <dl>
-              <div><dt>Garantie</dt><dd>keine</dd></div>
-              <div><dt>Kosten</dt><dd>keine gesetzliche Obergrenze</dd></div>
-              <div><dt>Geeignet für</dt><dd>alle, die ihre Anlage mitgestalten und auf eigene Ziele abstimmen möchten.</dd></div>
+              <div><dt>Geldanlage</dt><dd>Auswahl aus zugelassenen Fonds und ETFs bis Risikoklasse&nbsp;5, abgestimmt auf Ihre Ziele</dd></div>
+              <div><dt>Begleitung</dt><dd>Beratung zu Risiko, Aufteilung und Auswahl</dd></div>
+              <div><dt>Vor Rentenbeginn</dt><dd>Umschichtung nach Ihrer eigenen Planung</dd></div>
+              <div><dt>Kosten</dt><dd>Keine gesetzliche Obergrenze, Beratung kann zusätzlich kosten</dd></div>
             </dl>
+            <p class="avd-way-fit"><b>Passt, wenn</b> Sie mitgestalten und Ihre übrige Vorsorge einbeziehen möchten.</p>
           </article>
           <article>
-            <h3>Garantie&shy;produkt</h3>
-            <p>Der Anbieter sagt zu, dass zu Rentenbeginn mindestens 80 oder 100 Prozent der eingezahlten Beträge bereitstehen. Dafür legt er vorsichtiger an, und die Renditechancen sind geringer.</p>
+            <header>
+              <p class="avd-way-tag">Laufend betreut</p>
+              <h3>Verwaltetes Depot</h3>
+            </header>
             <dl>
-              <div><dt>Garantie</dt><dd>80 oder 100 %</dd></div>
-              <div><dt>Kosten</dt><dd>keine gesetzliche Obergrenze</dd></div>
-              <div><dt>Geeignet für</dt><dd>alle, denen Sicherheit wichtiger ist als höhere Renditechancen.</dd></div>
+              <div><dt>Geldanlage</dt><dd>Der Anbieter stellt das Portfolio zusammen und passt es laufend an</dd></div>
+              <div><dt>Begleitung</dt><dd>Sie legen Ziel und Risikobereitschaft fest, der Anbieter entscheidet im Einzelnen</dd></div>
+              <div><dt>Vor Rentenbeginn</dt><dd>Umschichtung je nach Vertrag und Strategie</dd></div>
+              <div><dt>Kosten</dt><dd>Keine gesetzliche Obergrenze, die Verwaltung kostet in der Regel extra</dd></div>
             </dl>
+            <p class="avd-way-fit"><b>Passt, wenn</b> Sie die Anlageentscheidungen dauerhaft abgeben möchten.</p>
           </article>
+        </div>
+        <div class="avd-extra mt-10">
+          <div>
+            <h3>Sie wünschen sich eine Garantie?</h3>
+            <p>Garantieprodukte sagen zu, dass zu Rentenbeginn mindestens 80 oder 100&nbsp;Prozent der eingezahlten Beträge bereitstehen. Dafür sind die Renditechancen geringer. Auch hier gibt es keinen gesetzlichen Kostendeckel.</p>
+          </div>
+          <div>
+            <h3>Sie möchten eine lebenslange Rente?</h3>
+            <p>Altersvorsorgedepots gibt es auch als Versicherungsvertrag. Damit können Sie sich eine Rente bis zum Lebensende sichern, statt das Kapital über einen Auszahlplan zu verbrauchen.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -203,29 +240,52 @@
     </section>
 
     <section class="border-t border-line py-14 md:py-20" aria-labelledby="riester-title">
-      <div class="container-x grid gap-10 lg:grid-cols-12">
-        <div class="lg:col-span-4">
-          <p class="label">Bestehende Verträge</p>
-          <h2 id="riester-title" class="mt-4 text-[2rem] leading-tight">Sie haben schon einen Riester-Vertrag?</h2>
-          <p class="mt-4 text-muted">Sie müssen nichts überstürzen. Bestehende Verträge laufen weiter, und Sie haben drei Möglichkeiten.</p>
+      <div class="container-x">
+        <p class="label">Bestehende Verträge</p>
+        <h2 id="riester-title" class="mt-4 text-[2rem] leading-tight">Haben Sie einen Riester-Vertrag?</h2>
+        <p class="mt-4 max-w-[640px] text-muted">Dann müssen Sie nichts überstürzen. Ihr Vertrag läuft auch nach 2026 weiter, und Sie können zwischen drei Möglichkeiten wählen.</p>
+        <div class="avd-ways mt-10">
+          <article>
+            <header>
+              <p class="avd-way-tag">Alles bleibt</p>
+              <h3>Weiterführen</h3>
+            </header>
+            <dl>
+              <div><dt>Vertrag</dt><dd>Bleibt unverändert, auch die Garantien</dd></div>
+              <div><dt>Förderung</dt><dd>Bisherige Riester-Zulagen und Steuervorteile</dd></div>
+              <div><dt>Kosten</dt><dd>Wie bisher vereinbart</dd></div>
+              <div><dt>Zu beachten</dt><dd>Die volle Zulage gibt es weiter nur mit dem einkommensabhängigen Mindestbeitrag</dd></div>
+            </dl>
+            <p class="avd-way-fit"><b>Kann passen, wenn</b> Ihr Vertrag gute Garantien hat oder die alte Förderung für Sie höher ausfällt.</p>
+          </article>
+          <article>
+            <header>
+              <p class="avd-way-tag">Vertrag behalten, Zulagen neu</p>
+              <h3>Förderung wechseln</h3>
+            </header>
+            <dl>
+              <div><dt>Vertrag</dt><dd>Bleibt mit allen übrigen Bedingungen bestehen</dd></div>
+              <div><dt>Förderung</dt><dd>Neue Zulagen ab 2027, eine Erklärung an den Anbieter genügt</dd></div>
+              <div><dt>Kosten</dt><dd>Wie bisher vereinbart</dd></div>
+              <div><dt>Zu beachten</dt><dd>Ein Wechsel zurück in die alte Förderung ist nicht möglich</dd></div>
+            </dl>
+            <p class="avd-way-fit"><b>Kann passen, wenn</b> Sie mit dem Vertrag zufrieden sind und die neuen Zulagen für Sie höher ausfallen.</p>
+          </article>
+          <article>
+            <header>
+              <p class="avd-way-tag">Neu aufstellen</p>
+              <h3>Guthaben übertragen</h3>
+            </header>
+            <dl>
+              <div><dt>Vertrag</dt><dd>Das Guthaben zieht in einen neuen Vertrag um, zum Beispiel in ein Altersvorsorgedepot</dd></div>
+              <div><dt>Förderung</dt><dd>Neue Zulagen ab 2027, die bisherige Förderung müssen Sie nicht zurückzahlen</dd></div>
+              <div><dt>Kosten</dt><dd>Wechsel-, Abschluss- und Vertriebskosten sind möglich</dd></div>
+              <div><dt>Zu beachten</dt><dd>Garantien aus dem alten Vertrag können entfallen</dd></div>
+            </dl>
+            <p class="avd-way-fit"><b>Kann passen, wenn</b> Ihr Vertrag teuer ist oder Sie mehr Renditechancen suchen und Schwankungen aushalten.</p>
+          </article>
         </div>
-        <div class="lg:col-span-8">
-          <dl class="grid gap-10">
-            <div class="grid gap-2 sm:grid-cols-[180px_1fr] sm:gap-8">
-              <dt class="font-serif text-[1.375rem] leading-snug">Weiterführen</dt>
-              <dd class="text-muted">Vertrag und bisherige Förderung bleiben, wie sie sind. Das kann sich vor allem bei guten alten Garantien lohnen.</dd>
-            </div>
-            <div class="grid gap-2 sm:grid-cols-[180px_1fr] sm:gap-8">
-              <dt class="font-serif text-[1.375rem] leading-snug">Nur die Förderung wechseln</dt>
-              <dd class="text-muted">Sie behalten den Vertrag und nutzen die neuen Zulagen. Dafür genügt eine Erklärung an den Anbieter. Zurück in die alte Förderung geht es danach nicht mehr.</dd>
-            </div>
-            <div class="grid gap-2 sm:grid-cols-[180px_1fr] sm:gap-8">
-              <dt class="font-serif text-[1.375rem] leading-snug">Guthaben übertragen</dt>
-              <dd class="text-muted">Das Guthaben zieht in einen neuen Vertrag um. Die bisherige Förderung müssen Sie nicht zurückzahlen, es können aber Wechsel- und Abschlusskosten anfallen.</dd>
-            </div>
-          </dl>
-          <p class="avd-note">Bitte kündigen Sie einen Riester-Vertrag nicht selbst. Sonst kann die Förderung verloren gehen. Die Übertragung veranlasst der neue Anbieter.</p>
-        </div>
+        <p class="avd-note max-w-[640px]">Bitte kündigen Sie Ihren Riester-Vertrag nicht selbst. Sonst kann die Förderung verloren gehen. Eine Übertragung veranlasst der neue Anbieter.</p>
       </div>
     </section>
 
@@ -292,7 +352,7 @@
       <div class="container-x">
         <div class="max-w-[640px]">
           <h2 id="avd-kontakt-title" class="text-[2rem] leading-tight">Passt das Altersvorsorgedepot zu Ihnen?</h2>
-          <p class="mt-4 text-muted">Das klären wir gemeinsam: welche Förderung Ihnen zusteht, welche Variante zu Ihren Zielen passt und was mit einem bestehenden Riester-Vertrag sinnvoll ist. Haben Sie einen, halten Sie am besten die letzte Standmitteilung bereit.</p>
+          <p class="mt-4 text-muted">Das klären wir gemeinsam: welche Förderung Ihnen zusteht, welche Variante zu Ihren Zielen passt und was mit einem bestehenden Riester-Vertrag sinnvoll ist. Haben Sie einen Riester-Vertrag, halten Sie am besten die letzte Standmitteilung bereit.</p>
         </div>
         <div class="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
           <a href="/#termin" class="btn-primary">Erstgespräch buchen</a>
